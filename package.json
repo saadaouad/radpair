@@ -9,6 +9,7 @@
     "lint:fix": "biome check --write .",
     "format": "biome format .",
     "format:fix": "biome format --write .",
+    "prepare": "simple-git-hooks",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "test:integration": "turbo run test:integration",
@@ -19,11 +20,19 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
     "@repo/config-biome": "workspace:*",
+    "lint-staged": "^17.7.0",
+    "simple-git-hooks": "^2.14.0",
     "turbo": "^2.9.8",
     "typescript": "5.9.2"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@11.25.0"
+  "packageManager": "pnpm@11.25.0",
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+  }
 }

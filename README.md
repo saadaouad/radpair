@@ -22,7 +22,7 @@ After the one-time setup above, **`pnpm dev`** starts the API and web together (
 
 Optional **Sentry** (production errors): set `SENTRY_DSN` on Render and `VITE_SENTRY_DSN` on Vercel (see `.env.example` files; leave blank locally if you do not need it). The API still logs with **Pino** (`LOG_LEVEL` in `apps/api/.env`).
 
-Quality: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:integration` (test DB must differ from dev; see `apps/api/.env.test`).
+Quality: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:integration` (test DB must differ from dev; see `apps/api/.env.test`). After `pnpm install`, **git commit** runs a pre-commit hook that formats and lints staged files with Biome (`lint-staged`).
 
 ## Decisions
 
