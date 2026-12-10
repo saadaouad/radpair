@@ -124,7 +124,7 @@ Ship the baseline first.
 
 **Laterality.** A deterministic laterality check lives in `apps/web/src/lib/laterality.ts`: when `bodyPart` starts with Left or Right, the editor warns if the report text names the opposite side. Signing is not blocked. No model and no API key.
 
-**Operations.** Local start: root `pnpm dev` (Turbo). Optional Sentry: `SENTRY_DSN` (API, skip when empty or `NODE_ENV=test`) and `VITE_SENTRY_DSN` (web). API request logging stays on Pino (`LOG_LEVEL`). UI flow coverage: `apps/web/tests/worklist-page.test.tsx` (worklist through study editor); deeper editor/autosave/conflict tests in `apps/web/tests/editor.test.tsx`.
+**Operations.** Local start: root `pnpm dev` (Turbo). Optional Sentry: `SENTRY_DSN` (API, skip when empty or `NODE_ENV=test`) and `VITE_SENTRY_DSN` (web). API request logging stays on Pino (`LOG_LEVEL`). UI flow coverage: `apps/web/src/pages/worklist-page.integration.test.tsx` and `study-page.integration.test.tsx` run in `test:integration` with the API integration suite; editor/autosave/conflict tests stay in `apps/web/src/components/report/editor.test.tsx` (`pnpm test`).
 
 ## Out of scope
 

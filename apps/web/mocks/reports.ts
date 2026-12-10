@@ -42,7 +42,7 @@ export const studies: StudyResponse[] = [
     modality: 'XR',
     bodyPart: 'Right wrist',
     performedAt: '2026-11-12T08:00:00.000Z',
-    status: 'signed',
+    status: 'draft',
     reportId: '30000000-0000-4000-8000-000000000007'
   }
 ];

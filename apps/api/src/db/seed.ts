@@ -58,7 +58,14 @@ for (const entry of seedStudies) {
       status: entry.status,
       signedAt: entry.signedAt ? new Date(entry.signedAt) : null
     })
-    .onConflictDoNothing();
+    .onConflictDoUpdate({
+      target: reports.id,
+      set: {
+        content: entry.content,
+        status: entry.status,
+        signedAt: entry.signedAt ? new Date(entry.signedAt) : null
+      }
+    });
 
   await db
     .insert(reportRevisions)

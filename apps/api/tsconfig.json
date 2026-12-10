@@ -7,5 +7,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "tsup.config.ts"]
+  "include": ["src/**/*.ts", "mocks/**/*.ts", "tests/**/*.ts", "tsup.config.ts"]
 }

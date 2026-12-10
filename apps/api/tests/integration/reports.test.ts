@@ -11,7 +11,7 @@ import {
   missingId,
   nestedList,
   paragraphDocument
-} from '../mocks/documents.ts';
+} from '../../mocks/documents.ts';
 
 const restore = async (reference: string) => {
   const entry = seedStudies.find((study) => study.patientReference === reference);
@@ -61,8 +61,8 @@ describe('report API', () => {
       'unread',
       'draft',
       'draft',
-      'signed',
-      'signed'
+      'draft',
+      'draft'
     ]);
 
     const studyId = seedStudies[0]?.id;

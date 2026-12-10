@@ -42,18 +42,18 @@ Quality: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:integration` (te
 
 Deterministic, no model. When **body part** starts with Left or Right, the client scans report text and key-image **captions** for the opposite side word. An amber warning appears in the editor and sign dialog; **signing is not blocked**.
 
-**Try on deploy:** unread **Jonah Hale** (Right hip) or **Elena Voss** (Left shoulder) and type the opposite side. **Nora Kim** (Left knee) seed draft includes conflicting sample text (warning also shows on signed, read-only reports). Tests: `apps/web/tests/laterality.test.ts`.
+**Try on deploy:** unread **Jonah Hale** (Right hip) or **Elena Voss** (Left shoulder) and type the opposite side. **Nora Kim** (Left knee) seed draft includes conflicting sample text (warning also shows on signed, read-only reports). Tests: `apps/web/src/lib/laterality.test.ts`.
 
 ## Go further: operations
 
-| Piece                 | What we did                                                                                                                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **One-command dev**   | `pnpm dev` runs API + web via Turborepo after the setup block above.                                                                                                                             |
-| **Full UI flow test** | `apps/web/tests/worklist-page.test.tsx` drives the app with Testing Library: filters/search the worklist, open a study, assert the editor and saved caption (no browser automation; fast in CI). |
-| **Logs**              | API **Pino** logs (`LOG_LEVEL`); structured JSON in production on Render.                                                                                                                        |
-| **Error tracking**    | **Sentry** on web (`apps/web/src/instrument.ts`, React error boundary) and API (`apps/api/src/instrument.ts`, 5xx in the error handler). Disabled when DSN is empty or in API tests.             |
+| Piece                 | What we did                                                                                                                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **One-command dev**   | `pnpm dev` runs API + web via Turborepo after the setup block above.                                                                                                                                                                      |
+| **Full UI flow test** | `apps/web/src/pages/worklist-page.integration.test.tsx` and `study-page.integration.test.tsx` (integration suite with the API tests in CI): worklist filters/search, open a study, partial API failure; mocked fetch, not a live browser. |
+| **Logs**              | API **Pino** logs (`LOG_LEVEL`); structured JSON in production on Render.                                                                                                                                                                 |
+| **Error tracking**    | **Sentry** on web (`apps/web/src/instrument.ts`, React error boundary) and API (`apps/api/src/instrument.ts`, 5xx in the error handler). Disabled when DSN is empty or in API tests.                                                      |
 
-Editor and cross-tab behaviour: `apps/web/tests/editor.test.tsx`. Study/API degradation: `apps/web/tests/study-page.test.tsx`, `apps/web/tests/worklist-page.test.tsx`.
+Editor and cross-tab behaviour: `apps/web/src/components/report/editor.test.tsx` (unit `pnpm test`). Page flows: `*.integration.test.tsx` under `pnpm test:integration`.
 
 ## With another day
 

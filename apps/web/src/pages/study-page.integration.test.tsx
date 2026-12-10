@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
-import { jsonResponse } from './mocks/http.ts';
-import { kneeImages, kneeReport, kneeStudy, studyId } from './mocks/reports.ts';
-import { renderApp } from './render.tsx';
+import { jsonResponse } from '../../mocks/http.ts';
+import { kneeImages, kneeReport, kneeStudy, studyId } from '../../mocks/reports.ts';
+import { renderApp } from '../../tests/render.tsx';
 
 it('shows a readable error when a study cannot be opened', async () => {
   vi.stubGlobal(

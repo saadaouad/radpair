@@ -150,7 +150,7 @@ export const seedStudies: SeedStudy[] = [
     'XR',
     'Right wrist',
     '2026-11-12T13:45:00.000Z',
-    'signed',
+    'draft',
     {
       type: 'doc',
       content: [
@@ -158,7 +158,7 @@ export const seedStudies: SeedStudy[] = [
         paragraph('No fracture or dislocation. Alignment is maintained.')
       ]
     },
-    '2026-11-12T15:00:00.000Z'
+    null
   ),
   study(
     '08',
@@ -167,7 +167,7 @@ export const seedStudies: SeedStudy[] = [
     'CT',
     'Abdomen',
     '2026-11-11T07:55:00.000Z',
-    'signed',
+    'draft',
     {
       type: 'doc',
       content: [
@@ -175,7 +175,7 @@ export const seedStudies: SeedStudy[] = [
         paragraph('The appendix is normal. No free air or free fluid.')
       ]
     },
-    '2026-11-11T09:10:00.000Z'
+    null
   )
 ];
 

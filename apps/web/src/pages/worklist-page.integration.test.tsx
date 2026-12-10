@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
 
-import { jsonResponse } from './mocks/http.ts';
-import { kneeImages, kneeReport, kneeStudy, studies } from './mocks/reports.ts';
-import { renderApp } from './render.tsx';
+import { jsonResponse } from '../../mocks/http.ts';
+import { kneeImages, kneeReport, kneeStudy, studies } from '../../mocks/reports.ts';
+import { renderApp } from '../../tests/render.tsx';
 
 const fetchMock = vi.fn<typeof fetch>();
 

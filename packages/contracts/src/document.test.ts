@@ -1,9 +1,29 @@
-import { parseReportDocument, ReportDocumentError } from '@repo/contracts';
 import { describe, expect, it } from 'vitest';
 
-import { keyImageDocument, nestedList, paragraphDocument } from '../mocks/documents.ts';
+import { parseReportDocument, ReportDocumentError } from './document.ts';
 
 const kneeImageId = '20000000-0000-4000-8000-000000000061';
+
+const paragraphDocument = (text: string) => ({
+  type: 'doc',
+  content: [{ type: 'paragraph', content: [{ type: 'text', text }] }]
+});
+
+const keyImageDocument = (imageId: string, caption: string) => ({
+  type: 'doc',
+  content: [{ type: 'keyImage', attrs: { imageId, caption } }]
+});
+
+const nestedList = (depth: number): unknown => {
+  if (depth === 0) {
+    return { type: 'paragraph' };
+  }
+
+  return {
+    type: 'bulletList',
+    content: [{ type: 'listItem', content: [nestedList(depth - 1)] }]
+  };
+};
 
 describe('parseReportDocument', () => {
   it('accepts text, a heading, and one key image', () => {
