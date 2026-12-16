@@ -139,7 +139,7 @@ export const KeyImageView = ({
         {image ? (
           <button
             aria-label={thumbLabel}
-            className="group relative shrink-0 overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group relative shrink-0 cursor-pointer overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={() => setViewerOpen(true)}
             type="button"
           >
