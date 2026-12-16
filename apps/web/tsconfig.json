@@ -1,7 +1,6 @@
 {
   "extends": "@repo/config-typescript/vite.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
