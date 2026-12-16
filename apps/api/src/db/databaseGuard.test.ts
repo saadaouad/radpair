@@ -8,9 +8,9 @@ import {
   isSameDatabase,
   postgresSsl,
   readEnvValue
-} from '@/databaseGuard.ts';
+} from '@/db/databaseGuard.ts';
 
-import { devDatabaseUrl, localDatabaseUrl, testDatabaseUrl } from '../mocks/database.ts';
+import { devDatabaseUrl, localDatabaseUrl, testDatabaseUrl } from '../../mocks/database.ts';
 
 describe('database identity', () => {
   it('treats the same host and database as the same database', () => {

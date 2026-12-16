@@ -8,7 +8,7 @@ import {
 } from 'fastify-type-provider-zod';
 
 import { closeDatabase } from '@/db/connection.ts';
-import { env } from '@/env.ts';
+import { env } from '@/config/env.ts';
 import { registerImageRoutes } from '@/features/images/routes.ts';
 import { registerReportRoutes } from '@/features/reports/routes.ts';
 import { registerStudyRoutes } from '@/features/studies/routes.ts';

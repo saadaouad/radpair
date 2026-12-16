@@ -1,9 +1,9 @@
 import { sql } from 'drizzle-orm';
 
-import { imageCount, imageId, reportId, revisionId, seedStudies } from '@/db/catalog.ts';
+import { imageCount, imageId, reportId, revisionId, seedStudies } from '@/db/seed/catalog.ts';
 import { closeDatabase, db } from '@/db/connection.ts';
 import { reportRevisions, reports, studies, studyImages } from '@/db/schema.ts';
-import { env } from '@/env.ts';
+import { env } from '@/config/env.ts';
 
 const studyNumber = (reference: string) => reference.slice(-2);
 

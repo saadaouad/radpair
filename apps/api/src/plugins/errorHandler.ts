@@ -2,7 +2,7 @@ import type { ApiErrorBody, ApiErrorCode } from '@repo/contracts';
 import { ZodError } from '@repo/contracts';
 import type { FastifyInstance } from 'fastify';
 
-import { Sentry } from '@/instrument.ts';
+import { Sentry } from '@/config/sentry.ts';
 
 type HttpError = {
   statusCode?: number;

@@ -51,7 +51,7 @@ Deterministic, no model. When **body part** starts with Left or Right, the clien
 | **One-command dev**   | `pnpm dev` runs API + web via Turborepo after the setup block above.                                                                                                                                                                      |
 | **Full UI flow test** | `apps/web/src/pages/worklist-page.integration.test.tsx` and `study-page.integration.test.tsx` (integration suite with the API tests in CI): worklist filters/search, open a study, partial API failure; mocked fetch, not a live browser. |
 | **Logs**              | API **Pino** logs (`LOG_LEVEL`); structured JSON in production on Render.                                                                                                                                                                 |
-| **Error tracking**    | **Sentry** on web (`apps/web/src/instrument.ts`, React error boundary) and API (`apps/api/src/instrument.ts`, 5xx in the error handler). Disabled when DSN is empty or in API tests.                                                      |
+| **Error tracking**    | **Sentry** on web (`apps/web/src/config/sentry.ts`, React error boundary) and API (`apps/api/src/config/sentry.ts`, 5xx in the error handler). Disabled when DSN is empty or in API tests.                                                |
 
 Editor and cross-tab behaviour: `apps/web/src/components/report/editor.test.tsx` (unit `pnpm test`). Page flows: `*.integration.test.tsx` under `pnpm test:integration`.
 

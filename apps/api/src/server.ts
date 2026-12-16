@@ -1,6 +1,6 @@
-import '@/instrument.ts';
+import '@/config/sentry.ts';
 import { createApp } from '@/app.ts';
-import { env } from '@/env.ts';
+import { env } from '@/config/env.ts';
 
 const start = async () => {
   const app = await createApp();

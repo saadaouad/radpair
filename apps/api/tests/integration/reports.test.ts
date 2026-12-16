@@ -1,7 +1,7 @@
 import { eq, gt, and } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
-import { imageId, reportId, seedStudies } from '@/db/catalog.ts';
+import { imageId, reportId, seedStudies } from '@/db/seed/catalog.ts';
 import { db } from '@/db/connection.ts';
 import { reportRevisions, reports } from '@/db/schema.ts';
 import { createApp } from '@/app.ts';

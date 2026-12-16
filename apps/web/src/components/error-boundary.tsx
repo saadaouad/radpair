@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from 'react';
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
 
-import { Sentry } from '@/instrument.ts';
+import { Sentry } from '@/config/sentry.ts';
 import { Button } from '@/components/ui/button.tsx';
 
 const ErrorNotice = ({ message, action }: { message: string; action: ReactNode }) => {
