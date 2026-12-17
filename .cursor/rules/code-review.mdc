@@ -1,0 +1,43 @@
+---
+description: Read-only code review policy for branch diffs vs main
+alwaysApply: false
+---
+
+# Code review
+
+Use when reviewing changes (especially vs `main`). Do not modify any files during review.
+
+## Focus
+
+- Critical bugs and runtime errors
+- Race conditions (autosave, version checks, multi-tab BroadcastChannel)
+- Security issues (injection, secret leakage, unsafe handling of untrusted input)
+- Database consistency (signed/version invariants, save/sign through one persist path)
+- API contract violations vs `@repo/contracts` and `AGENTS.md`
+- Missing behaviour tests for what changed
+
+## Backend
+
+- External inputs validated
+- Transaction / update boundaries respected
+- Async errors handled
+- N+1 queries and obvious races called out when actionable
+
+## Frontend
+
+- Loading, error, and empty states covered
+- TipTap must not silently reset on refetch; conflict UX stays explicit
+- Avoid unnecessary re-renders and Query anti-patterns when they cause real bugs
+
+## Testing
+
+- Prefer behaviour coverage over implementation-detail spies
+- Flag missing edge cases for changed behaviour
+- Never praise tests that only lock internal structure
+
+## Report format
+
+- Actionable findings only
+- Include severity (`critical` / `high` / `medium`), file path, line or range, and a short explanation
+- Skip style nits and speculative refactors
+- Never modify code during review

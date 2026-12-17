@@ -65,18 +65,12 @@ Report revision **history UI** (the API route exists), **offline** editing, **di
 
 ## Agents
 
-The take-home brief and `AGENTS.md` were the source of truth. I drove the work in **milestones**, one prompt at a time, and did not start the next until the current one passed checks.
+The take-home brief and `AGENTS.md` were the source of truth. Cursor project rules under `.cursor/rules/` encode architecture, workflow, and read-only review habits. I drove the work in **milestones**, one prompt at a time, and did not start the next until the current one passed checks.
 
-**How the work was split.** (1) Monorepo, Turbo, Biome, health check, empty web shell. (2) Postgres schema, seed, studies/images/report API. (3) Worklist and study page wiring. (4) TipTap editor, key images, filmstrip, sign. (5) Autosave, version conflicts, read-only signed state. (6) Deploy (Vercel + Render + Neon) and CI. (7) Go further: laterality, then operations (Sentry, resilient fetches, cross-tab `BroadcastChannel`, expanded tests).
+**How the work was split.** (1) Monorepo, Turbo, Biome, health check, empty web shell. (2) Postgres schema, seed, studies/images/report API. (3) Worklist and study page wiring. (4) TipTap editor, key images, filmstrip, sign. (5) Autosave, version conflicts, read-only signed state. (6) Deploy (Vercel + Render + Neon) and CI. (7) Go further: laterality, then operations (Sentry, resilient fetches, cross-tab `BroadcastChannel`, expanded tests). Cleanup that did not change product behaviour (API `config`/`db` layout, report `editor/` + `images/` folders, Swagger, Vitest watch scripts) waited until the baseline was solid.
 
-**How I verified.** After each milestone: `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm test:integration` when the API changed. GitHub Actions runs the same on push (Biome, format, typecheck, unit tests, API integration against Postgres in CI). I also clicked through the deployed app for reload, second-tab conflict, sign, and narrow width before calling a step done.
+**How I verified.** Before edits I kept the relevant Vitest **watch** suite running (`pnpm test:watch` / integration watch when the API or DB was in play). After each milestone: `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm test:integration` when the API changed. GitHub Actions runs the same on push. I also clicked through the app for reload, second-tab conflict, sign, and narrow width. For larger diffs I asked an agent to **review vs `main`** (bugs, races, contracts, missing tests only — no file edits), then skimmed the same diff myself before commit.
 
-**Where I corrected the agent.** Three examples:
-
-1. **Key image and Backspace.** An early build deleted the key image when Backspace ran at the end of the paragraph beside it. I rejected that and kept block selection first, then delete, so the image behaves like its own block.
-
-2. **Silent merge on refetch.** The editor used to call `replaceDocument` when React Query returned a newer `report.version`, which could wipe local text if another tab had saved. I rejected that pattern and required **Conflict** plus **Load latest** / **Overwrite with mine**, with `BroadcastChannel` so other tabs learn about saves without merging silently.
-
-3. **Key image layout.** The agent iterated through full-width and split-column layouts that fought the brief (caption beside a small thumbnail). I steered it to a compact figure card: header actions, thumbnail + caption row, click-to-zoom, instant remove without a modal.
+**Where I corrected the agent.** The important rejection was **silent merge on refetch**: an early build called `replaceDocument` when React Query saw a newer `report.version`, which could wipe local text if another tab had saved. I rejected that and required **Conflict** plus **Load latest** / **Overwrite with mine**, with `BroadcastChannel` so other tabs learn about saves without merging silently. Smaller corrections included Backspace selecting a neighbouring key-image block before delete, and steering key-image UI to a compact figure card instead of layouts that fought the brief.
 
 Agents typed most of the code; I owned contracts, milestone order, test runs, and any behaviour that had to match the brief word for word.

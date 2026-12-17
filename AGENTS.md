@@ -4,6 +4,8 @@ Build the radiology reporting workspace described in the take-home. The baseline
 
 Work one milestone at a time. Do not start the next milestone until the user sends its prompt. Do not create git commits unless the user asks. Do not claim a test passed unless you ran it. Before handing a milestone back, run the relevant tests, Biome, and TypeScript, and fix the failures.
 
+Project Cursor rules in `.cursor/rules/` (`architecture`, `workflow`, `code-review`) reinforce layout, watch-test habits, and read-only review. This file remains the product and API source of truth.
+
 The user owns the Neon URLs. They belong in `apps/api/.env` and `apps/api/.env.test`. Never commit those files, and never ask the user to paste a connection string into the chat.
 
 ## Stack

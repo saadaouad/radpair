@@ -1,0 +1,13 @@
+---
+description: Feature layout, API/web boundaries, and stack constraints for RADPAIR
+alwaysApply: true
+---
+
+# Architecture
+
+- Follow the existing layout: API `features/*`, web `components/report/{editor,images}`, shared Zod in `@repo/contracts`.
+- Keep API and web responsibilities separated. Do not merge study/images/report into one workspace payload.
+- Avoid unnecessary abstractions or layers “for later.”
+- Validate all external inputs with Zod contracts shared via `@repo/contracts` (import `z` from there, not a second Zod).
+- Respect `AGENTS.md` out of scope: no auth, DICOM, object storage, Redis, rate limiting, offline editing, or LLM impressions.
+- Do not invent commits or change Neon URLs; never ask the user to paste connection strings into chat.
