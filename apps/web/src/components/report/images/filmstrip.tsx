@@ -5,7 +5,7 @@ import {
   beginStudyImageDrag,
   endStudyImageDrag,
   writeStudyImageDrag
-} from '@/components/report/study-image-drag.ts';
+} from '@/components/report/images/study-image-drag.ts';
 import { cn } from 'cn';
 
 export const Filmstrip = memo(function Filmstrip({

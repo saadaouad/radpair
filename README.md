@@ -53,7 +53,7 @@ Deterministic, no model. When **body part** starts with Left or Right, the clien
 | **Logs**              | API **Pino** logs (`LOG_LEVEL`); structured JSON in production on Render.                                                                                                                                                                 |
 | **Error tracking**    | **Sentry** on web (`apps/web/src/config/sentry.ts`, React error boundary) and API (`apps/api/src/config/sentry.ts`, 5xx in the error handler). Disabled when DSN is empty or in API tests.                                                |
 
-Editor and cross-tab behaviour: `apps/web/src/components/report/editor.test.tsx` (unit `pnpm test`). Page flows: `*.integration.test.tsx` under `pnpm test:integration`.
+Editor and cross-tab behaviour: `apps/web/src/components/report/editor/editor.test.tsx` (unit `pnpm test`). Page flows: `*.integration.test.tsx` under `pnpm test:integration`.
 
 ## With another day
 

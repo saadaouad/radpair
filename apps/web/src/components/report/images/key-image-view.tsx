@@ -1,11 +1,12 @@
 import { Fragment } from '@tiptap/pm/model';
+import { NodeSelection } from '@tiptap/pm/state';
 import type { Editor, ReactNodeViewProps } from '@tiptap/react';
-import { NodeViewWrapper } from '@tiptap/react';
+import { NodeViewWrapper, useEditorState } from '@tiptap/react';
 import { ChevronDown, ChevronUp, GripVertical, X } from 'lucide-react';
-import { Dialog } from 'radix-ui';
 import { useMemo, useState } from 'react';
 
-import type { KeyImageOptions } from '@/components/report/key-image.ts';
+import { ImageViewerDialog } from '@/components/report/images/image-viewer-dialog.tsx';
+import type { KeyImageOptions } from '@/components/report/images/key-image.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { cn } from 'cn';
 
@@ -27,9 +28,10 @@ const moveKeyImage = (editor: Editor, pos: number, direction: -1 | 1) => {
   const start = direction === 1 ? pos : pos - sibling.nodeSize;
   const end = direction === 1 ? pos + node.nodeSize + sibling.nodeSize : pos + node.nodeSize;
   const swapped = direction === 1 ? [sibling, node] : [node, sibling];
-  editor.view.dispatch(
-    state.tr.replaceWith(start, end, Fragment.fromArray(swapped)).scrollIntoView()
-  );
+  const nextPos = direction === 1 ? pos + sibling.nodeSize : start;
+  const tr = state.tr.replaceWith(start, end, Fragment.fromArray(swapped));
+  tr.setSelection(NodeSelection.create(tr.doc, nextPos)).scrollIntoView();
+  editor.view.dispatch(tr);
   return true;
 };
 
@@ -49,32 +51,33 @@ export const KeyImageView = ({
   const caption = typeof node.attrs.caption === 'string' ? node.attrs.caption : '';
   const imagesById = useMemo(() => new Map(images.map((item) => [item.id, item])), [images]);
   const image = imagesById.get(imageId);
-  const [, refresh] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [captionFocused, setCaptionFocused] = useState(false);
-  const position = typeof getPos === 'function' ? getPos() : undefined;
-  let canMoveUp = false;
-  let canMoveDown = false;
-
-  if (typeof position === 'number') {
-    const resolved = editor.state.doc.resolve(position);
-    const index = resolved.index();
-    canMoveUp = index > 0;
-    canMoveDown = index < resolved.parent.childCount - 1;
-  }
+  const moveState = useEditorState({
+    editor,
+    selector: ({ editor: current }) => {
+      const position = typeof getPos === 'function' ? getPos() : undefined;
+      if (!current || typeof position !== 'number') {
+        return { canMoveUp: false, canMoveDown: false };
+      }
+      const resolved = current.state.doc.resolve(position);
+      const index = resolved.index();
+      return {
+        canMoveUp: index > 0,
+        canMoveDown: index < resolved.parent.childCount - 1
+      };
+    }
+  });
 
   const move = (direction: -1 | 1) => {
     const current = typeof getPos === 'function' ? getPos() : undefined;
     if (typeof current !== 'number') {
       return;
     }
-    if (moveKeyImage(editor, current, direction)) {
-      refresh((count) => count + 1);
-    }
+    moveKeyImage(editor, current, direction);
   };
 
   const showCaptionCount = editor.isEditable && (captionFocused || caption.length > 200);
-
   const thumbLabel = image ? `View image ${image.position}` : 'View image';
 
   return (
@@ -101,9 +104,9 @@ export const KeyImageView = ({
           <div className="flex shrink-0 items-center gap-0.5">
             <Button
               aria-label="Move image up"
-              disabled={!canMoveUp}
-              onClick={() => move(-1)}
               className="size-8 p-0"
+              disabled={!moveState?.canMoveUp}
+              onClick={() => move(-1)}
               size="sm"
               type="button"
               variant="ghost"
@@ -112,9 +115,9 @@ export const KeyImageView = ({
             </Button>
             <Button
               aria-label="Move image down"
-              disabled={!canMoveDown}
-              onClick={() => move(1)}
               className="size-8 p-0"
+              disabled={!moveState?.canMoveDown}
+              onClick={() => move(1)}
               size="sm"
               type="button"
               variant="ghost"
@@ -198,29 +201,14 @@ export const KeyImageView = ({
       </div>
 
       {image ? (
-        <Dialog.Root onOpenChange={setViewerOpen} open={viewerOpen}>
-          <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-40 bg-black/70" />
-            <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-[min(100%-2rem,56rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-xl bg-background p-4 shadow-lg">
-              <div className="flex items-center justify-between gap-3">
-                <Dialog.Title className="text-sm font-medium">Image {image.position}</Dialog.Title>
-                <Dialog.Close asChild>
-                  <Button size="sm" type="button" variant="outline">
-                    Close
-                  </Button>
-                </Dialog.Close>
-              </div>
-              <Dialog.Description className="sr-only">
-                Larger view of key image {image.position}.
-              </Dialog.Description>
-              <img
-                alt={`Series ${image.position}`}
-                className="max-h-[70vh] w-full rounded-lg bg-muted object-contain"
-                src={image.url}
-              />
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
+        <ImageViewerDialog
+          description={`Larger view of key image ${image.position}.`}
+          imageAlt={`Series ${image.position}`}
+          imageUrl={image.url}
+          onOpenChange={setViewerOpen}
+          open={viewerOpen}
+          title={`Image ${image.position}`}
+        />
       ) : null}
     </NodeViewWrapper>
   );

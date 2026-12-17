@@ -17,7 +17,9 @@ import { useFetch } from '@/hooks/use-fetch.ts';
 import { formatExamDate, formatSignedAt } from '@/lib/format.ts';
 
 const ReportWorkspace = lazy(() =>
-  import('@/components/report/editor.tsx').then((module) => ({ default: module.ReportWorkspace }))
+  import('@/components/report/editor/workspace.tsx').then((module) => ({
+    default: module.ReportWorkspace
+  }))
 );
 
 const keepNewerReport = (current: ReportResponse | undefined, incoming: ReportResponse) => {
