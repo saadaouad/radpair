@@ -34,6 +34,10 @@ export const registerStudyRoutes: FastifyPluginAsyncZod = async (app) => {
     '/studies',
     {
       schema: {
+        tags: ['Studies'],
+        summary: 'List studies',
+        description:
+          'Worklist studies sorted unread, draft, then signed, then exam date descending.',
         querystring: studyListQuerySchema,
         response: { 200: studyListSchema }
       }
@@ -85,6 +89,8 @@ export const registerStudyRoutes: FastifyPluginAsyncZod = async (app) => {
     '/studies/:id',
     {
       schema: {
+        tags: ['Studies'],
+        summary: 'Get study',
         params: idParamsSchema,
         response: { 200: studySchema }
       }

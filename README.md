@@ -18,7 +18,7 @@ APP_ENV=test pnpm --filter api db:migrate && APP_ENV=test pnpm --filter api db:s
 pnpm dev
 ```
 
-After the one-time setup above, **`pnpm dev`** starts the API and web together (Turbo). Web: port 5173. API: port 3001.
+After the one-time setup above, **`pnpm dev`** starts the API and web together (Turbo). Web: port 5173. API: port 3001. Swagger UI: [http://localhost:3001/documentation](http://localhost:3001/documentation).
 
 Optional **Sentry** (production errors): set `SENTRY_DSN` on Render and `VITE_SENTRY_DSN` on Vercel (see `.env.example` files; leave blank locally if you do not need it). The API still logs with **Pino** (`LOG_LEVEL` in `apps/api/.env`).
 

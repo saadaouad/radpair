@@ -11,6 +11,8 @@ export const registerImageRoutes: FastifyPluginAsyncZod = async (app) => {
     '/studies/:id/images',
     {
       schema: {
+        tags: ['Images'],
+        summary: 'List study images',
         params: idParamsSchema,
         response: { 200: studyImageListSchema }
       }

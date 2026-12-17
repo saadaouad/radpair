@@ -7,12 +7,13 @@ import {
   type ZodTypeProvider
 } from 'fastify-type-provider-zod';
 
-import { closeDatabase } from '@/db/connection.ts';
 import { env } from '@/config/env.ts';
+import { closeDatabase } from '@/db/connection.ts';
 import { registerImageRoutes } from '@/features/images/routes.ts';
 import { registerReportRoutes } from '@/features/reports/routes.ts';
 import { registerStudyRoutes } from '@/features/studies/routes.ts';
 import { registerErrorHandler } from '@/plugins/errorHandler.ts';
+import { registerSwagger } from '@/plugins/swagger.ts';
 import { registerHealthRoute } from '@/routes/health.ts';
 
 export const BODY_LIMIT_BYTES = 256 * 1024;
@@ -34,6 +35,8 @@ export const createApp = async () => {
     origin: env.CORS_ORIGIN,
     methods: ['GET', 'HEAD', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS']
   });
+
+  await registerSwagger(app);
 
   registerErrorHandler(app);
   registerHealthRoute(app);

@@ -88,7 +88,7 @@ The study page loads three resources (`GET /api/studies/:id`, `…/images`, `…
 
 `pnpm --filter api db:placeholders` (`writePlaceholders.ts`) regenerates synthetic SVGs under `apps/web/public/studies`. Seed assets are committed; the script is for maintainers only.
 
-`@fastify/helmet` and `@fastify/cors` stay registered in `app.ts` for production on Render.
+`@fastify/helmet` and `@fastify/cors` stay registered in `app.ts` for production on Render. Swagger UI is at `/documentation`.
 
 `@repo/contracts` re-exports `zod` so the API and web share one Zod version; import `z` from `@repo/contracts`, not a second `zod` dependency in apps.
 
