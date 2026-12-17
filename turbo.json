@@ -15,8 +15,16 @@
       "dependsOn": ["^typecheck"]
     },
     "test": {},
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
     "test:integration": {
       "cache": false
+    },
+    "test:integration:watch": {
+      "cache": false,
+      "persistent": true
     }
   }
 }
