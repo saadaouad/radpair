@@ -2,8 +2,8 @@ import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 
-import { postgresSsl } from '@/databaseGuard.ts';
-import { env } from '@/env.ts';
+import { postgresSsl } from '@/db/databaseGuard.ts';
+import { env } from '@/config/env.ts';
 import * as schema from '@/db/schema.ts';
 
 const globalForDb = globalThis as unknown as { pool?: Pool; poolClosed?: boolean };

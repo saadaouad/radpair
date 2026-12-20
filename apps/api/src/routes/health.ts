@@ -10,6 +10,9 @@ export const registerHealthRoute = (app: FastifyInstance) => {
     '/health',
     {
       schema: {
+        tags: ['Health'],
+        summary: 'Health check',
+        description: 'Returns ok when the API process and database are reachable.',
         response: {
           200: healthResponseSchema
         }

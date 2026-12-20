@@ -27,6 +27,8 @@ export const registerReportRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reports/:id',
     {
       schema: {
+        tags: ['Reports'],
+        summary: 'Get report by id',
         params: idParamsSchema,
         response: { 200: reportSchema }
       }
@@ -38,6 +40,8 @@ export const registerReportRoutes: FastifyPluginAsyncZod = async (app) => {
     '/studies/:id/report',
     {
       schema: {
+        tags: ['Reports'],
+        summary: 'Get report for a study',
         params: idParamsSchema,
         response: { 200: reportSchema }
       }
@@ -58,6 +62,10 @@ export const registerReportRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reports/:id',
     {
       schema: {
+        tags: ['Reports'],
+        summary: 'Save report',
+        description:
+          'Updates report content when expectedVersion matches and the report is not signed. Returns 409 on version conflict and 403 when signed.',
         params: idParamsSchema,
         body: updateReportBodySchema,
         response: { 200: reportSchema }
@@ -77,6 +85,10 @@ export const registerReportRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reports/:id/sign',
     {
       schema: {
+        tags: ['Reports'],
+        summary: 'Sign report',
+        description:
+          'Locks the report. Requires text or a key image and a matching expectedVersion.',
         params: idParamsSchema,
         body: signReportBodySchema,
         response: { 200: reportSchema }
@@ -90,6 +102,8 @@ export const registerReportRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reports/:id/history',
     {
       schema: {
+        tags: ['Reports'],
+        summary: 'List report revisions',
         params: idParamsSchema,
         response: { 200: reportHistorySchema }
       }

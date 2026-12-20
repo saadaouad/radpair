@@ -11,11 +11,11 @@ import { EditorView } from '@tiptap/pm/view';
 import { Editor } from '@tiptap/react';
 import { StarterKit } from '@tiptap/starter-kit';
 
-import { ReportWorkspace } from '@/components/report/editor.tsx';
-import { KeyImage } from '@/components/report/key-image.ts';
-import { studyImageDragType } from '@/components/report/study-image-drag.ts';
+import { ReportWorkspace } from '@/components/report/editor/workspace.tsx';
+import { KeyImage } from '@/components/report/images/key-image.ts';
+import { studyImageDragType } from '@/components/report/images/study-image-drag.ts';
 
-import { jsonResponse } from './mocks/http.ts';
+import { jsonResponse } from '../../../../mocks/http.ts';
 import {
   emptyReport,
   kneeBodyPart,
@@ -23,8 +23,8 @@ import {
   kneeReport,
   otherTabDocument,
   secondImageId
-} from './mocks/reports.ts';
-import { renderPage } from './render.tsx';
+} from '../../../../mocks/reports.ts';
+import { renderPage } from '../../../../tests/render.tsx';
 
 class DragData {
   effectAllowed = 'all';

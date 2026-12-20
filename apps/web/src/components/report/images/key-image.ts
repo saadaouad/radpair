@@ -4,7 +4,7 @@ import type { Editor } from '@tiptap/react';
 import type { StudyImageResponse } from '@repo/contracts';
 import { mergeAttributes, Node, ReactNodeViewRenderer } from '@tiptap/react';
 
-import { KeyImageView } from '@/components/report/key-image-view.tsx';
+import { KeyImageView } from '@/components/report/images/key-image-view.tsx';
 
 export type KeyImageOptions = {
   images: StudyImageResponse[];

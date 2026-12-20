@@ -1,6 +1,6 @@
 import { Dialog } from 'radix-ui';
 
-import { LateralityAlert } from '@/components/report/laterality-alert.tsx';
+import { LateralityAlert } from '@/components/report/editor/laterality-alert.tsx';
 import { Button } from '@/components/ui/button.tsx';
 
 export const SignDialog = ({

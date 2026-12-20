@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { imageCount, seedStudies } from '@/db/catalog.ts';
+import { imageCount, seedStudies } from '@/db/seed/catalog.ts';
 
 const outputDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../web/public/studies');
 

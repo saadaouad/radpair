@@ -3,10 +3,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ZodError } from '@repo/contracts';
 
-import { assertTestDatabaseIsolated, readEnvValue } from '@/databaseGuard.ts';
-import { envSchema, type Env } from '@/envSchema.ts';
+import { assertTestDatabaseIsolated, readEnvValue } from '@/db/databaseGuard.ts';
+import { envSchema, type Env } from '@/config/envSchema.ts';
 
-const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 const inferEnv = () => {
   const explicit = process.env.APP_ENV ?? process.env.APP_STAGE;

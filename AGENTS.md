@@ -4,6 +4,8 @@ Build the radiology reporting workspace described in the take-home. The baseline
 
 Work one milestone at a time. Do not start the next milestone until the user sends its prompt. Do not create git commits unless the user asks. Do not claim a test passed unless you ran it. Before handing a milestone back, run the relevant tests, Biome, and TypeScript, and fix the failures.
 
+Project Cursor rules in `.cursor/rules/` (`architecture`, `workflow`, `code-review`) reinforce layout, watch-test habits, and read-only review. This file remains the product and API source of truth.
+
 The user owns the Neon URLs. They belong in `apps/api/.env` and `apps/api/.env.test`. Never commit those files, and never ask the user to paste a connection string into the chat.
 
 ## Stack
@@ -88,7 +90,7 @@ The study page loads three resources (`GET /api/studies/:id`, `…/images`, `…
 
 `pnpm --filter api db:placeholders` (`writePlaceholders.ts`) regenerates synthetic SVGs under `apps/web/public/studies`. Seed assets are committed; the script is for maintainers only.
 
-`@fastify/helmet` and `@fastify/cors` stay registered in `app.ts` for production on Render.
+`@fastify/helmet` and `@fastify/cors` stay registered in `app.ts` for production on Render. Swagger UI is at `/documentation`.
 
 `@repo/contracts` re-exports `zod` so the API and web share one Zod version; import `z` from `@repo/contracts`, not a second `zod` dependency in apps.
 
@@ -124,7 +126,7 @@ Ship the baseline first.
 
 **Laterality.** A deterministic laterality check lives in `apps/web/src/lib/laterality.ts`: when `bodyPart` starts with Left or Right, the editor warns if the report text names the opposite side. Signing is not blocked. No model and no API key.
 
-**Operations.** Local start: root `pnpm dev` (Turbo). Optional Sentry: `SENTRY_DSN` (API, skip when empty or `NODE_ENV=test`) and `VITE_SENTRY_DSN` (web). API request logging stays on Pino (`LOG_LEVEL`). UI flow coverage: `apps/web/tests/worklist-page.test.tsx` (worklist through study editor); deeper editor/autosave/conflict tests in `apps/web/tests/editor.test.tsx`.
+**Operations.** Local start: root `pnpm dev` (Turbo). Optional Sentry: `SENTRY_DSN` (API, skip when empty or `NODE_ENV=test`) and `VITE_SENTRY_DSN` (web). API request logging stays on Pino (`LOG_LEVEL`). UI flow coverage: `apps/web/src/pages/worklist-page.integration.test.tsx` and `study-page.integration.test.tsx` run in `test:integration` with the API integration suite; editor/autosave/conflict tests stay in `apps/web/src/components/report/editor/editor.test.tsx` (`pnpm test`).
 
 ## Out of scope
 

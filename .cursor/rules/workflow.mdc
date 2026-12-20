@@ -1,0 +1,14 @@
+---
+description: Milestone workflow, watch tests, and parallel-safe agent habits
+alwaysApply: true
+---
+
+# Workflow
+
+- Work one milestone at a time. Do not start the next until the user sends its prompt.
+- Prefer starting the relevant Vitest watch suite before editing (`pnpm test:watch`, `pnpm --filter api test:watch`, or integration watch when touching API/DB).
+- Safe in parallel: unit watch while coding; read-only agent review while you click the UI; lint/typecheck after a chunk.
+- Avoid in parallel: two agents editing the same files; integration watch during migrate/seed; UI conflict testing while autosave is being rewritten.
+- After a change set: lint, typecheck, and the relevant tests. Do not claim a test passed unless you ran it.
+- Do not create git commits or push unless the user asks.
+- Prefer small, reviewable diffs that match existing patterns over broad refactors.

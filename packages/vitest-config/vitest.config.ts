@@ -23,7 +23,7 @@ export default defineConfig({
         test: {
           name: 'api-unit',
           environment: 'node',
-          include: ['apps/api/tests/unit/**/*.test.ts'],
+          include: ['apps/api/src/**/*.test.ts', 'packages/contracts/src/**/*.test.ts'],
           env: {
             DATABASE_URL: 'postgresql://owner:secret@dev.example/radpair?sslmode=require'
           }
@@ -58,8 +58,30 @@ export default defineConfig({
         test: {
           name: 'web',
           environment: 'jsdom',
-          include: ['apps/web/tests/**/*.test.ts', 'apps/web/tests/**/*.test.tsx'],
+          include: ['apps/web/src/**/*.test.ts', 'apps/web/src/**/*.test.tsx'],
+          exclude: ['**/*.integration.test.ts', '**/*.integration.test.tsx'],
           setupFiles: [resolve(repoRoot, 'apps/web/tests/setup.ts')]
+        }
+      },
+      {
+        resolve: {
+          alias: [{ find: /^@\//, replacement: `${webSrc}/` }]
+        },
+        esbuild: {
+          jsx: 'automatic'
+        },
+        test: {
+          name: 'web-integration',
+          environment: 'jsdom',
+          include: [
+            'apps/web/src/**/*.integration.test.ts',
+            'apps/web/src/**/*.integration.test.tsx'
+          ],
+          setupFiles: [resolve(repoRoot, 'apps/web/tests/setup.ts')],
+          testTimeout: 20_000,
+          hookTimeout: 20_000,
+          fileParallelism: false,
+          maxWorkers: 1
         }
       }
     ]

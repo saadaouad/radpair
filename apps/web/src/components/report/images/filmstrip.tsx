@@ -5,7 +5,7 @@ import {
   beginStudyImageDrag,
   endStudyImageDrag,
   writeStudyImageDrag
-} from '@/components/report/study-image-drag.ts';
+} from '@/components/report/images/study-image-drag.ts';
 import { cn } from 'cn';
 
 export const Filmstrip = memo(function Filmstrip({
@@ -41,7 +41,7 @@ export const Filmstrip = memo(function Filmstrip({
             <button
               aria-pressed={selected}
               className={cn(
-                'relative block size-24 overflow-hidden rounded-lg border bg-muted',
+                'relative block size-24 cursor-pointer overflow-hidden rounded-lg border bg-muted',
                 selected && 'ring-2 ring-ring',
                 draggable && 'cursor-grab active:cursor-grabbing',
                 draggingId === image.id && 'opacity-60'

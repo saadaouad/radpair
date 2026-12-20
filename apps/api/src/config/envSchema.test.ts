@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { envSchema } from '@/envSchema.ts';
+import { envSchema } from '@/config/envSchema.ts';
 
-import { localDatabaseUrl } from '../mocks/database.ts';
+import { localDatabaseUrl } from '../../mocks/database.ts';
 
 describe('envSchema', () => {
   it('applies the local defaults', () => {

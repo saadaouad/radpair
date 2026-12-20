@@ -8,6 +8,9 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --config ../../packages/vitest-config/vitest.config.ts --project web",
+    "test:watch": "vitest --config ../../packages/vitest-config/vitest.config.ts --project web",
+    "test:integration": "vitest run --config ../../packages/vitest-config/vitest.config.ts --project web-integration",
+    "test:integration:watch": "vitest --config ../../packages/vitest-config/vitest.config.ts --project web-integration",
     "preview": "vite preview"
   },
   "dependencies": {

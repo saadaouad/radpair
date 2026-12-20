@@ -15,7 +15,7 @@
       "!**/dist",
       "!**/.turbo",
       "!**/coverage",
-      "!apps/api/drizzle/meta"
+      "!apps/api/src/db/migrations/meta"
     ]
   }
 }

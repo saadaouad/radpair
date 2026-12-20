@@ -2,7 +2,7 @@ import { Fragment, Slice, type Node as ProseNode } from '@tiptap/pm/model';
 import { dropPoint } from '@tiptap/pm/transform';
 import type { EditorView } from '@tiptap/pm/view';
 
-import { imageIdsInDocument } from '@/components/report/key-image.ts';
+import { imageIdsInDocument } from '@/components/report/images/key-image.ts';
 
 export const studyImageDragType = 'application/x-study-image';
 const studyImageTextPrefix = 'study-image:';
